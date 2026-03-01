@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book Tickets - {{ movie.title }}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">🎬 CineMagic</div>
+            <a href="/" class="back-link">← Back to Movies</a>
+        </div>
+    </nav>
+
+    <main class="booking-container">
+        <div class="movie-summary">
+            <div class="summary-poster">
+                <img src="{{ movie.poster }}" alt="{{ movie.title }}">
+            </div>
+            <div class="summary-details">
+                <h1>{{ movie.title }}</h1>
+                <div class="movie-metadata">
+                    <span>{{ movie.genre }}</span>
+                    <span>{{ movie.duration }}</span>
+                    <span>{{ movie.rating }}</span>
+                </div>
+                <p class="movie-description">{{ movie.description }}</p>
+            </div>
+        </div>
+
+        <div class="booking-form">
+            <h2>Select Showtime</h2>
+            <div class="showtimes-grid">
+                {% for time in movie.showtimes %}
+                <button class="showtime-btn" data-time="{{ time }}">{{ time }}</button>
+                {% endfor %}
+            </div>
+
+            <h2>Select Seats</h2>
+            <div class="screen">SCREEN</div>
+            <div class="seating-grid" id="seatingGrid"></div>
+            <div class="seat-legend">
+                <div class="legend-item"><span class="seat available"></span> Available</div>
+                <div class="legend-item"><span class="seat selected"></span> Selected</div>
+                <div class="legend-item"><span class="seat booked"></span> Booked</div>
+            </div>
+
+            <div class="booking-summary">
+                <div class="summary-row">
+                    <span>Selected Seats:</span>
+                    <span id="selectedSeats">None</span>
+                </div>
+                <div class="summary-row">
+                    <span>Total Price:</span>
+                    <span id="totalPrice">$0.00</span>
+                </div>
+                <button class="confirm-btn" id="confirmBooking" disabled>Confirm Booking</button>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        const movieData = {{ movie | tojson }};
+    </script>
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>

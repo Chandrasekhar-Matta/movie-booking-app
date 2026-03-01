@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CineMagic - Movie Booking</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">🎬 CineMagic</div>
+            <div class="nav-links">
+                <a href="/" class="active">Home</a>
+                <a href="#">Movies</a>
+                <a href="#">Coming Soon</a>
+                <a href="#">Contact</a>
+            </div>
+            <button class="sign-in-btn">Sign In</button>
+        </div>
+    </nav>
+
+    <header class="hero">
+        <div class="hero-content">
+            <h1>Experience Cinema Like Never Before</h1>
+            <p>Book tickets for the latest blockbusters in stunning quality</p>
+            <a href="#movies" class="cta-button">Browse Movies</a>
+        </div>
+    </header>
+
+    <section id="movies" class="movies-section">
+        <h2 class="section-title">Now Showing</h2>
+        <div class="movies-grid">
+            {% for movie in movies %}
+            <div class="movie-card" data-movie-id="{{ movie.id }}">
+                <div class="movie-poster">
+                    <img src="{{ movie.poster }}" alt="{{ movie.title }}">
+                    <div class="movie-rating">{{ movie.rating }}</div>
+                </div>
+                <div class="movie-info">
+                    <h3>{{ movie.title }}</h3>
+                    <div class="movie-meta">
+                        <span>{{ movie.genre }}</span>
+                        <span>{{ movie.duration }}</span>
+                    </div>
+                    <p class="movie-description">{{ movie.description[:100] }}...</p>
+                    <a href="/movie/{{ movie.id }}" class="book-btn">Book Tickets</a>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </section>
+
+    <section class="features">
+        <h2 class="section-title">Why Choose CineMagic?</h2>
+        <div class="features-grid">
+            <div class="feature">
+                <div class="feature-icon">🎫</div>
+                <h3>Easy Booking</h3>
+                <p>Book tickets in just a few clicks with our seamless interface</p>
+            </div>
+            <div class="feature">
+                <div class="feature-icon">🍿</div>
+                <h3>Best Prices</h3>
+                <p>Get the best deals on movie tickets and snacks combo</p>
+            </div>
+            <div class="feature">
+                <div class="feature-icon">🎬</div>
+                <h3>Premium Experience</h3>
+                <p>Enjoy movies in state-of-the-art theaters with superior sound</p>
+            </div>
+            <div class="feature">
+                <div class="feature-icon">💳</div>
+                <h3>Secure Payments</h3>
+                <p>Multiple payment options with 100% secure transactions</p>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>CineMagic</h4>
+                <p>Your ultimate destination for movie ticket booking. Experience the magic of cinema with us.</p>
+            </div>
+            <div class="footer-section">
+                <h4>Quick Links</h4>
+                <a href="#">About Us</a>
+                <a href="#">Terms & Conditions</a>
+                <a href="#">Privacy Policy</a>
+                <a href="#">FAQ</a>
+            </div>
+            <div class="footer-section">
+                <h4>Follow Us</h4>
+                <div class="social-links">
+                    <a href="#">📘</a>
+                    <a href="#">🐦</a>
+                    <a href="#">📷</a>
+                    <a href="#">📱</a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 CineMagic. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
